@@ -8,10 +8,10 @@
     "@lukirenggli"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/lukirenggli/hass-raiffeisen-mortgage-rates",
+  "documentation": "https://github.com/lukirenggli/hass-raiffeisen-mortgate-rates",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/lukirenggli/hass-raiffeisen-mortgage-rates/issues",
+  "issue_tracker": "https://github.com/lukirenggli/hass-raiffeisen-mortgate-rates/issues",
   "requirements": [],
   "version": "1.0.0"
 }

@@ -1,13 +1,16 @@
 # Raiffeisen Hypothekarzinsen für Home Assistant
 
+![Raiffeisen Hypothekarzinsen: Festhypothek, SARON und variable Hypothek](assets/banner.png)
+
 Unabhängige Community-Integration für veröffentlichte Raiffeisen-Hypothekarzinsen.
 **Home Assistant 2026.11.0 oder neuer.** Installation über Marketplace (früher HACS)
 oder manuell. Kein Login, keine API-Schlüssel, keine Finanztransaktionen.
 
-> **Vor Veröffentlichung:** Der GitHub-Owner `lukirenggli` ist aus dem verlinkten
-> Referenzprojekt abgeleitet, nicht als dein bestätigter Account zu verstehen.
-> Falls abweichend, Metadaten mit `scripts/configure_repository.py` anpassen.
-> Die Anleitung steht in [PUBLISHING.md](PUBLISHING.md).
+[![Integration in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=raiffeisen_mortgage_rates)
+
+**Direkt einrichten:** Der Button öffnet den Einrichtungsdialog in deiner Home-Assistant-Instanz.
+Die Integration muss vorher über Marketplace oder manuell installiert sein.
+Er installiert keine Dateien und hinterlegt keine private Instanz-Adresse im Repository.
 
 ## Funktionen
 
@@ -67,8 +70,8 @@ ist nicht nötig. [Quelle: HACS](https://www.hacs.xyz/docs/publish/).
 Nach Veröffentlichung des öffentlichen Repositories:
 
 1. **Einstellungen → Marketplace → Aus Link hinzufügen / Add from link** öffnen.
-2. URL des veröffentlichten Repositories eingeben. Vorbereitete Zieladresse:
-   `https://github.com/lukirenggli/hass-raiffeisen-mortgage-rates`.
+2. URL des veröffentlichten Repositories eingeben. Repository-Adresse:
+   `https://github.com/lukirenggli/hass-raiffeisen-mortgate-rates`.
 3. Falls gefragt, **Integration** als Typ auswählen und GitHub verbinden.
 4. **Raiffeisen Hypothekarzinsen** installieren; einen angeforderten Neustart ausführen.
 5. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach
@@ -183,9 +186,6 @@ durch Raiffeisen oder Home Assistant.
 API-Vertrag: vom Nutzer bereitgestellte JSON-Antwort und Headerkonfiguration.
 Endpunkt: https://api.raiffeisen.ch/loan-product-service/v1/products
 
-[Referenzprojekt BKW](https://github.com/lukirenggli/hass-bkw-dynamic-tariffs):
-Referenz für Umfang und Veröffentlichung, keine Codeübernahme.
-
 - [Custom integrations veröffentlichen](https://contributors.home-assistant.io/marketplace/guides/integrations/)
 - [HACS-Anforderungen](https://www.hacs.xyz/docs/publish/integration/)
 - [DataUpdateCoordinator](https://developers.home-assistant.io/docs/integration_fetching_data/)
@@ -196,4 +196,4 @@ Read-only Raiffeisen mortgage rates integration for Home Assistant 2026.11+.
 One polling subscription per bank code (default 1196), three service devices,
 one percent sensor per API variant, and three shared refresh buttons. The supplied
 response produces nine fixed, two SARON Flex and one variable rate sensors.
-SARON rates are indicative, not forecasts. Configure the GitHub owner before publishing.
+SARON rates are indicative, not forecasts. Use the setup button after installing the integration through the Marketplace or manually.

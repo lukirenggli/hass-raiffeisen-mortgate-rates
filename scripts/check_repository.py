@@ -23,6 +23,8 @@ base=keys(json.loads((component/"translations/en.json").read_text()))
 for lang in ("de","fr","it"):assert keys(json.loads((component/f"translations/{lang}.json").read_text()))==base
 print("PASS: repository structure, JSON, Python syntax, manifest, translations, PNG assets")
 
-for filename in ("README.md", "PUBLISHING.md", "TESTING.md", "LICENSE", "CHANGELOG.md"):
+for filename in ("README.md", "TESTING.md", "LICENSE", "CHANGELOG.md"):
  assert (root / filename).is_file(), filename
 assert list(m) == ["domain", "name"] + sorted(k for k in m if k not in ("domain", "name"))
+
+assert (root / "assets/banner.png").is_file()

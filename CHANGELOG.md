@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- README-Banner und direkten Home-Assistant-Einrichtungsbutton ergänzt.
+- Repository- und Issue-Links auf die tatsächliche Repository-Adresse korrigiert.
+- Nicht benötigte Veröffentlichungsanleitung und zugehörige Verweise entfernt.
+- Nicht erforderliche Account-/Referenzhinweise bereinigt; Codeowner beibehalten.
+
 ## 1.0.0
 
 - Initiale, lesende Raiffeisen-Hypothekarzins-Integration.
