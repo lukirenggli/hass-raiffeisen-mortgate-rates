@@ -158,24 +158,7 @@ Entitäten. Für ein Dashboard drei **Entitäten-Karten** erstellen und pro Ger�
 seine Zinssensoren über den Editor auswählen. Eine Verlaufskarte zeigt die
 historischen Zinssätze ohne zusätzliche Frontend-Abhängigkeiten.
 
-## Entwicklung und Prüfstatus
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/check_repository.py
-```
-
-Benötigt `aiohttp` aus `requirements-dev.txt`. Die Parser-/Client-Tests verwenden
-Mocks, kein Netzwerk und kein installiertes HA. Tests mit echten HA-Klassen
-werden ohne HA explizit übersprungen, nicht als bestanden gezählt. GitHub Actions
-installiert HA für den separaten Smoke-Job und führt zusätzlich Hassfest/HACS aus.
-Die Integration selbst deklariert keine zusätzlichen Laufzeit-Abhängigkeiten.
-
-Bei der Paket-Erstellung bestanden **29 Parser-/Client-Tests und die lokale
-Struktur-/JSON-/Syntax-/Icon-Prüfung**; sechs HA-Smoke-Tests wurden mangels
-installiertem HA übersprungen. **Nicht durchgeführt:** Live-GET mit Bankheaders,
-reale HA-Einrichtung, Marketplace-Installation und GitHub-Actions. Vor stabilem
-Release alle GitHub-Checks und [TESTING.md](TESTING.md) abarbeiten.
+## Entwicklung 
 
 MIT-Lizenz für Code, nicht für Bankdaten oder Marken. Das neutrale Haus-/Prozent-
 Icon ist selbst erstellt und kein Raiffeisen-Logo. Keine offizielle Unterstützung
