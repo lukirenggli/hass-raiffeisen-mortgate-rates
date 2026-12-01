@@ -1,0 +1,53 @@
+{
+  "title": "Raiffeisen mortgage rates",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Raiffeisen mortgage rates",
+        "description": "All products share one polling subscription. Default bank code: 1196. No login required.",
+        "data": {
+          "bankcode": "Bank code",
+          "update_interval": "Polling interval (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_bankcode": "Enter a four-digit bank code.",
+      "access_denied": "Request rejected. Check bank code and API availability.",
+      "cannot_connect": "Cannot connect to Raiffeisen API.",
+      "invalid_data": "Invalid or unsupported API data.",
+      "no_rates": "No published rates found."
+    },
+    "abort": {
+      "already_configured": "This bank code is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling interval (minutes)",
+        "data": {
+          "update_interval": "Polling interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rate_years": {
+        "name": "Rate ({years} years)"
+      },
+      "rate_months": {
+        "name": "Rate ({months} months)"
+      },
+      "rate_open": {
+        "name": "Rate"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh rates"
+      }
+    }
+  }
+}

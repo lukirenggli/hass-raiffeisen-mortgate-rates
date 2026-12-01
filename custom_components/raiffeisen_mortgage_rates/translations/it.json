@@ -1,0 +1,53 @@
+{
+  "title": "Tassi ipotecari Raiffeisen",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tassi ipotecari Raiffeisen",
+        "description": "I prodotti condividono una richiesta. Codice banca predefinito: 1196. Nessun accesso richiesto.",
+        "data": {
+          "bankcode": "Codice banca",
+          "update_interval": "Intervallo (minuti)"
+        }
+      }
+    },
+    "error": {
+      "invalid_bankcode": "Inserire un codice banca di quattro cifre.",
+      "access_denied": "Richiesta rifiutata. Verificare codice banca e disponibilità API.",
+      "cannot_connect": "Impossibile connettersi all’API Raiffeisen.",
+      "invalid_data": "Dati API non validi o non supportati.",
+      "no_rates": "Nessun tasso pubblicato trovato."
+    },
+    "abort": {
+      "already_configured": "Questo codice banca è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervallo (minuti)",
+        "data": {
+          "update_interval": "Intervallo (minuti)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rate_years": {
+        "name": "Tasso ({years} anni)"
+      },
+      "rate_months": {
+        "name": "Tasso ({months} mesi)"
+      },
+      "rate_open": {
+        "name": "Tasso"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Aggiorna i tassi"
+      }
+    }
+  }
+}

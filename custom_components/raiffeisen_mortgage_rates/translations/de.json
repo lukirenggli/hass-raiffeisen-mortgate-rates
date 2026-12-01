@@ -1,0 +1,53 @@
+{
+  "title": "Raiffeisen Hypothekarzinsen",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Raiffeisen Hypothekarzinsen",
+        "description": "Alle Produkte werden gemeinsam abgefragt. Bankcode 1196 ist voreingestellt. Keine Anmeldung nötig.",
+        "data": {
+          "bankcode": "Bankcode",
+          "update_interval": "Abrufintervall (Minuten)"
+        }
+      }
+    },
+    "error": {
+      "invalid_bankcode": "Bitte einen vierstelligen Bankcode eingeben.",
+      "access_denied": "Anfrage abgelehnt. Bankcode und API-Verfügbarkeit prüfen.",
+      "cannot_connect": "Keine Verbindung zur Raiffeisen-API möglich.",
+      "invalid_data": "Ungültige oder nicht unterstützte API-Daten.",
+      "no_rates": "Keine veröffentlichten Zinsen gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieser Bankcode ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abrufintervall (Minuten)",
+        "data": {
+          "update_interval": "Abrufintervall (Minuten)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rate_years": {
+        "name": "Zinssatz ({years} Jahre)"
+      },
+      "rate_months": {
+        "name": "Zinssatz ({months} Monate)"
+      },
+      "rate_open": {
+        "name": "Zinssatz"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Zinsen aktualisieren"
+      }
+    }
+  }
+}

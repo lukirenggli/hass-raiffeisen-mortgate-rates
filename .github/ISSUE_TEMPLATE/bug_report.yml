@@ -1,0 +1,21 @@
+name: Fehler melden
+description: Bereinigten Fehlerbericht erstellen
+title: "[Bug]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Home-Assistant- und Integrationsversion
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Fehler und Schritte zur Reproduktion
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Bereinigte Logs oder Diagnose
+      description: Keine Zugangsdaten oder persönlichen Daten veröffentlichen.

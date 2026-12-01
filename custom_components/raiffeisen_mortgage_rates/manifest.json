@@ -1,0 +1,17 @@
+{
+  "domain": "raiffeisen_mortgage_rates",
+  "name": "Raiffeisen Hypothekarzinsen",
+  "categories": [
+    "finance"
+  ],
+  "codeowners": [
+    "@lukirenggli"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/lukirenggli/hass-raiffeisen-mortgage-rates",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/lukirenggli/hass-raiffeisen-mortgage-rates/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "name": {
+      "de": "Festhypothek"
+    },
+    "type": "FIXED",
+    "rateScale": 6,
+    "roundingPolicy": "NO_ROUNDING",
+    "ratesPublished": true,
+    "isRatePublished": true,
+    "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+    "variants": [
+      {
+        "rate": 1.69,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 24
+      },
+      {
+        "rate": 1.76,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 36
+      },
+      {
+        "rate": 1.83,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 48
+      },
+      {
+        "rate": 1.88,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 60
+      },
+      {
+        "rate": 1.91,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 72
+      },
+      {
+        "rate": 1.95,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 84
+      },
+      {
+        "rate": 1.99,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 96
+      },
+      {
+        "rate": 2.01,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 108
+      },
+      {
+        "rate": 2.05,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 120
+      }
+    ],
+    "minimumLoan": 100000
+  },
+  {
+    "name": {
+      "de": "SARON Flex-Hypothek"
+    },
+    "type": "SARONFLEX",
+    "rateScale": 6,
+    "roundingPolicy": "NO_ROUNDING",
+    "ratesPublished": true,
+    "isRatePublished": true,
+    "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+    "variants": [
+      {
+        "rate": 1.1,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 36,
+        "dailyRate": -0.036822,
+        "surcharge": 1.1
+      },
+      {
+        "rate": 1,
+        "rateFixationDateTime": "2026-12-01T07:30:02+01:00",
+        "durationInMonths": 60,
+        "dailyRate": -0.036822,
+        "surcharge": 1
+      }
+    ],
+    "minimumLoan": 100000,
+    "saronValueDateTime": "2026-11-27T01:00:00+01:00",
+    "saronDailyRate": -0.036822,
+    "saronRefinancingRate": 0
+  },
+  {
+    "name": {
+      "de": "Variable Hypothek"
+    },
+    "type": "VARIABLE",
+    "rateScale": 6,
+    "roundingPolicy": "NO_ROUNDING",
+    "ratesPublished": true,
+    "isRatePublished": true,
+    "rateFixationDateTime": "2026-11-02T08:37:39+01:00",
+    "variants": [
+      {
+        "rate": 3,
+        "rateFixationDateTime": "2026-11-02T08:37:39+01:00"
+      }
+    ]
+  }
+]

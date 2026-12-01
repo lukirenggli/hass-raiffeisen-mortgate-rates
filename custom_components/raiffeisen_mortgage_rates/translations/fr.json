@@ -1,0 +1,53 @@
+{
+  "title": "Taux hypothécaires Raiffeisen",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Taux hypothécaires Raiffeisen",
+        "description": "Les produits partagent une requête. Code bancaire par défaut : 1196. Aucune connexion requise.",
+        "data": {
+          "bankcode": "Code de banque",
+          "update_interval": "Intervalle (minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_bankcode": "Saisissez un code bancaire à quatre chiffres.",
+      "access_denied": "Requête refusée. Vérifiez le code bancaire et la disponibilité de l’API.",
+      "cannot_connect": "Connexion à l’API Raiffeisen impossible.",
+      "invalid_data": "Données API invalides ou non prises en charge.",
+      "no_rates": "Aucun taux publié trouvé."
+    },
+    "abort": {
+      "already_configured": "Ce code bancaire est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Intervalle (minutes)",
+        "data": {
+          "update_interval": "Intervalle (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rate_years": {
+        "name": "Taux ({years} ans)"
+      },
+      "rate_months": {
+        "name": "Taux ({months} mois)"
+      },
+      "rate_open": {
+        "name": "Taux"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Actualiser les taux"
+      }
+    }
+  }
+}
