@@ -18,7 +18,7 @@ Er installiert keine Dateien und hinterlegt keine private Instanz-Adresse im Rep
 - Drei Gerätegruppen: **Festhypothek**, **SARON**, **Variabel**.
 - Ein numerischer Zinssensor pro tatsächlich gelieferter Variante/Laufzeit.
 - Automatische Erkennung neuer Laufzeiten ohne Neustart.
-- Standardintervall: **720 Minuten (12 Stunden)**; in den Optionen zwischen
+- Standardintervall: **60 Minuten (1 Stunde)**; in den Optionen zwischen
   **60 und 10080 Minuten** einstellbar. Es gibt keine zugesicherte API-Quote.
 - Ein Aktualisieren-Button pro Gruppe; jeder aktualisiert sämtliche Produkte.
 - Einheit **%**, State-Class `measurement`, Historie und Langzeitstatistik.
@@ -67,10 +67,8 @@ Integration berechnet keinen zukünftigen Zins und gibt keine Finanzberatung.
 Ab HA 2026.11 ist HACS als Marketplace integriert; eine zusätzliche HACS-Installation
 ist nicht nötig. [Quelle: HACS](https://www.hacs.xyz/docs/publish/).
 
-Nach Veröffentlichung des öffentlichen Repositories:
-
 1. **Einstellungen → Marketplace → Aus Link hinzufügen / Add from link** öffnen.
-2. URL des veröffentlichten Repositories eingeben. Repository-Adresse:
+2. Diese Repository-Adresse eingeben:
    `https://github.com/lukirenggli/hass-raiffeisen-mortgate-rates`.
 3. Falls gefragt, **Integration** als Typ auswählen und GitHub verbinden.
 4. **Raiffeisen Hypothekarzinsen** installieren; einen angeforderten Neustart ausführen.
@@ -78,8 +76,6 @@ Nach Veröffentlichung des öffentlichen Repositories:
    **Raiffeisen Hypothekarzinsen** suchen.
 6. Bankcode **1196** bestätigen und das Abrufintervall wählen.
 
-Bis zur separaten Aufnahme in den öffentlichen Katalog ist das Projekt als
-benutzerdefiniertes Repository installierbar, nicht automatisch global suchbar.
 Für ältere HA-/HACS-Versionen ist dieses Release wegen der Mindestversion nicht vorgesehen.
 
 ### Manuelle Installation
@@ -94,8 +90,20 @@ kopieren. Das Repo-ZIP ist **kein Add-on/App-Archiv** und wird nicht direkt in H
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
 | Bankcode | `1196` | Vier Ziffern für den Bankkontext; führende Nullen bleiben erhalten |
-| Abrufintervall | 720 Minuten | Gemeinsames GET für alle Sensoren; 60 bis 10080 Minuten |
+| Abrufintervall | 60 Minuten | Gemeinsames GET für alle Sensoren; 60 bis 10080 Minuten |
 | Kanal | `INFORMATION` | Fest im Client gesetzt |
+
+**Stündliches Polling ab Version 1.0.1:** Neue Einträge verwenden 60 Minuten.
+Vorhandene Einträge mit dem bisherigen Standard von 720 Minuten werden beim
+Versionswechsel einmalig auf 60 Minuten umgestellt. Einträge ohne gespeichertes
+Intervall erhalten ebenfalls 60 Minuten. Andere individuell gewählte Intervalle
+und sämtliche weiteren Optionen bleiben unverändert. Der Bankcode, die Sensor-IDs
+und die Historie werden durch diese Migration nicht geändert.
+
+Das Intervall bleibt über die Optionen konfigurierbar (60 bis 10080 Minuten).
+Nach erfolgreichem Update und dem angeforderten HA-Neustart das Intervall in
+Einstellungen > Geräte & Dienste > Raiffeisen Hypothekarzinsen > Optionen prüfen.
+Ein initialer oder manueller Abruf ist weiterhin zusätzlich zum Polling möglich.
 
 **Subskription** bedeutet hier eine Home-Assistant-Konfiguration mit regelmässigem
 Polling. Aus dem vorliegenden GET-Endpunkt ist kein Push-/Webhook-Abonnementdienst
@@ -158,7 +166,29 @@ Entitäten. Für ein Dashboard drei **Entitäten-Karten** erstellen und pro Ger�
 seine Zinssensoren über den Editor auswählen. Eine Verlaufskarte zeigt die
 historischen Zinssätze ohne zusätzliche Frontend-Abhängigkeiten.
 
-## Entwicklung 
+## Tests und Betrieb
+
+Die bisherige Version 1.0.0 wurde in einer realen Home-Assistant-Instanz ab Version 2026.11
+über den Repository-Link im Marketplace installiert und mit Bankcode `1196`
+sowie einem Abrufintervall von 720 Minuten eingerichtet.
+
+Der Betreiber hat folgende Ergebnisse bestätigt:
+
+- Drei Geräte mit neun Festhypothek-, zwei SARON- und einem variablen Zinssensor.
+- Festhypothek und SARON verwenden den API-Wert `rate` direkt; SARON-Zuschläge
+  werden nicht nochmals addiert. Variabel hat keine erfundene Laufzeit oder Mindestkreditsumme.
+- Alle drei Aktualisieren-Buttons aktualisieren die Produkte.
+- Eine Intervalländerung bleibt nach Home-Assistant-Neustart erhalten.
+- Historie und Langzeitstatistik werden geschrieben; die Diagnose enthält keine Kundendaten.
+- Nach Wiederherstellen der API-Verbindung liefert eine Aktualisierung wieder verfügbare Zinsen.
+
+Die automatisierten GitHub-Prüfungen für HACS, Hassfest, Parser/Client und
+HA-Klassen-Smoke-Tests sind für den bisherigen Code erfolgreich gelaufen.
+Manuelle und automatisierte Ergebnisse werden getrennt in [TESTING.md](TESTING.md)
+dokumentiert. Dies ist keine Zusicherung einer fehlerfreien Funktion in jeder Umgebung;
+dort sind auch die noch nicht manuell bestätigten Testfälle aufgeführt.
+
+## Lizenz und Unabhängigkeit
 
 MIT-Lizenz für Code, nicht für Bankdaten oder Marken. Das neutrale Haus-/Prozent-
 Icon ist selbst erstellt und kein Raiffeisen-Logo. Keine offizielle Unterstützung

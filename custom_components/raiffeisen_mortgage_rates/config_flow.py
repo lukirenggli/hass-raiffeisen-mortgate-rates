@@ -16,6 +16,7 @@ def interval_schema(default: int) -> vol.Schema:
 
 class RaiffeisenConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+    MINOR_VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors = {}

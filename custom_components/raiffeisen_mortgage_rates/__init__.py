@@ -3,6 +3,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from .coordinator import RaiffeisenCoordinator
+from .migration import migrate_polling_options
 
 PLATFORMS = [Platform.SENSOR, Platform.BUTTON]
 
@@ -19,3 +20,15 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_update_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Upgrade old entries from config version 1.0 to 1.1 exactly once."""
+    if entry.version > 1:
+        return False
+    if entry.version == 1 and entry.minor_version < 1:
+        hass.config_entries.async_update_entry(
+            entry,
+            options=migrate_polling_options(entry.options),
+            minor_version=1,
+        )
+    return True
